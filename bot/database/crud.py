@@ -51,8 +51,7 @@ def has_unlimited(user: User) -> bool:
 
 async def check_quota(user_id: int) -> str | None:
     """
-    يرجع طريقة السماح بالتنزيل:
-    unlimited (اشتراك فعال) / free (من المجاني اليومي) / credit (من الرصيد) / None (ممنوع)
+    تنزيلات غير محدودة للجميع: نتأكد بس المستخدم مسجّل بالبوت.
     """
     async with async_session() as session:
         user = await session.get(User, user_id)
@@ -60,20 +59,7 @@ async def check_quota(user_id: int) -> str | None:
             return None
         if has_unlimited(user):
             return "unlimited"
-
-        used_today = await session.scalar(
-            select(func.count(Download.id)).where(
-                Download.user_id == user_id,
-                Download.mode == "free",
-                Download.status == "success",
-                Download.created_at >= _today_start(),
-            )
-        )
-        if (used_today or 0) < settings.daily_free_downloads:
-            return "free"
-        if user.balance > 0:
-            return "credit"
-        return None
+        return "free"
 
 
 async def record_download(
@@ -218,7 +204,7 @@ async def create_ticket(user_id: int, message: str) -> int:
         session.add(ticket)
         await session.commit()
         return ticket.id
-    
+
 
 # ---------------------------------------------------------------- الأدمن
 _banned_ids: set[int] = set()  # نسخة بالذاكرة حتى ما نسأل القاعدة بكل رسالة

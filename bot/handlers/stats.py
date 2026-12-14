@@ -22,23 +22,12 @@ async def build_stats_text(user_id: int) -> str:
     if stats is None:
         return "ما لگيت بياناتك، ارسل /start وحاول مرة ثانية."
 
-    if stats["unlimited"]:
-        days_left = max((stats["expires_at"] - utcnow()).days, 0)
-        sub_line = (
-            f"✅ اشتراك غير محدود\n"
-            f"   ينتهي بتاريخ: {_fmt_date(stats['expires_at'])} (باقي {days_left} يوم)"
-        )
-    else:
-        sub_line = "🆓 حساب مجاني"
-
     lines = [
         "📊 إحصائياتك",
         "",
         f"📥 إجمالي تنزيلاتك: {stats['total']}",
         f"📅 تنزيلات اليوم: {stats['today']}",
-        f"🎁 التنزيلات المجانية يومياً: {settings.daily_free_downloads}",
-        f"💎 رصيدك المتبقي: {stats['balance']} تنزيل",
-        f"⭐ حالة الاشتراك: {sub_line}",
+        "♾ التنزيلات: غير محدودة",
         f"🗓 تاريخ الانضمام: {_fmt_date(stats['joined_at'])}",
     ]
 

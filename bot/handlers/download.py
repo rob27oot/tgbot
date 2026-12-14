@@ -142,19 +142,7 @@ async def handle_link(update: Update, context: ContextTypes.DEFAULT_TYPE, text: 
             return
 
         await ensure_user(update)
-        mode = await crud.check_quota(user.id)
-        if mode is None:
-            await message.reply_text(
-                f"⛔ خلصت تنزيلاتك المجانية اليوم ({settings.daily_free_downloads}).\n"
-                "اشترك حتى تكمل التنزيل.",
-                reply_markup=InlineKeyboardMarkup(
-                    [
-                        [InlineKeyboardButton("⭐ الاشتراك", callback_data="menu:subscribe")],
-                        [InlineKeyboardButton("🔙 القائمة الرئيسية", callback_data="menu:main")],
-                    ]
-                ),
-            )
-            return
+        mode = await crud.check_quota(user.id) or "unlimited"
 
         status = await message.reply_text("⏳ جاري التنزيل، انتظر شوية...")
 

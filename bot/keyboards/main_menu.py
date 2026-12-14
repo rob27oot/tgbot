@@ -8,10 +8,7 @@ def main_menu_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         [
             [InlineKeyboardButton("🎬 تنزيل مقطع", callback_data="menu:download")],
-            [
-                InlineKeyboardButton("⭐ الاشتراك", callback_data="menu:subscribe"),
-                InlineKeyboardButton("📊 إحصائياتي", callback_data="menu:stats"),
-            ],
+            [InlineKeyboardButton("📊 إحصائياتي", callback_data="menu:stats")],
             [
                 InlineKeyboardButton("💰 التبرع", callback_data="menu:donate"),
                 InlineKeyboardButton("🆘 الدعم", callback_data="menu:support"),
